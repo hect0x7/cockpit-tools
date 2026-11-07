@@ -1,3 +1,3 @@
-export function TopCenterPromoBanner() {
+export function TopCenterPromoBanner(_props?: any) {
   return null;
 }

@@ -31,7 +31,7 @@ export const ALL_PLATFORM_IDS: PlatformId[] = [
 /** Platforms that do not own account lists (service / feature pages). */
 export const ACCOUNTLESS_PLATFORM_IDS: readonly PlatformId[] = [];
 
-export function isAccountPlatform(platformId: PlatformId): boolean {
+export function isAccountPlatform(_platformId: PlatformId): boolean {
   return true;
 }
 

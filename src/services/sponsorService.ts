@@ -9,5 +9,10 @@ export async function forceRefreshSponsorModuleState(): Promise<SponsorModuleSta
 }
 
 export async function syncSponsorRoutes(): Promise<SponsorRouteSyncSummary> {
-  return { updated: 0, removed: 0, total: 0 };
+  return {
+    changed: false,
+    codexProviders: 0,
+    codexAccounts: 0,
+    claudeAccounts: 0,
+  };
 }
