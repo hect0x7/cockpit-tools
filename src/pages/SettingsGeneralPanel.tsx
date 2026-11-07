@@ -937,28 +937,6 @@ export function SettingsGeneralPanel(props: SettingsPageViewProps) {
                 </div>
               </div>
 
-              <div className="settings-row">
-                <div className="row-label">
-                  <div className="row-title">
-                    {t('settings.general.errorReporting')}
-                  </div>
-                  <div className="row-desc">
-                    {t('settings.general.errorReportingDesc')}
-                  </div>
-                </div>
-                <div className="row-control">
-                  <label className="switch">
-                    <input
-                      type="checkbox"
-                      checked={errorReportingEnabled}
-                      disabled={errorReportingSaving}
-                      onChange={(e) => void handleErrorReportingEnabledChange(e.target.checked)}
-                    />
-                    <span className="slider"></span>
-                  </label>
-                </div>
-              </div>
-
               <FloatingCardShowSetting />
 
               <div className="settings-row">

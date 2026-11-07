@@ -62,3 +62,11 @@ lto = "off"
 codegen-units = 256
 incremental = false
 panic = "abort"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+overflow-checks = false

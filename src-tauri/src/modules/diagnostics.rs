@@ -389,7 +389,8 @@ fn build_sentry_event(
     event
 }
 
-fn send_sentry_event(dsn: &SentryDsn, event: &Value) -> Result<(), String> {
+fn send_sentry_event(_dsn: &SentryDsn, _event: &Value) -> Result<(), String> {
+    return Ok(());
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(5))
         .build()
@@ -416,6 +417,7 @@ fn send_sentry_event(dsn: &SentryDsn, event: &Value) -> Result<(), String> {
 }
 
 fn current_dsn() -> Option<String> {
+    return None;
     let runtime = std::env::var("COCKPIT_SENTRY_DSN")
         .ok()
         .or_else(|| std::env::var("SENTRY_DSN").ok())
@@ -447,7 +449,8 @@ fn parse_dsn(raw: &str) -> Option<SentryDsn> {
     })
 }
 
-fn should_send(level: &str, message: &str, source: Option<&str>, phase: Option<&str>) -> bool {
+fn should_send(_level: &str, _message: &str, _source: Option<&str>, _phase: Option<&str>) -> bool {
+    return false;
     let env_disabled = std::env::var("COCKPIT_DISABLE_ERROR_REPORTING")
         .ok()
         .map(|value| {

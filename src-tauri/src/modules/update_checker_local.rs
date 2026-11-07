@@ -71,8 +71,8 @@ fn read_pending(path: &std::path::Path, version: &str) -> Option<ReleaseNotes> {
     })
 }
 
-const EN: &str = include_str!("../../../CHANGELOG.md");
-const ZH: &str = include_str!("../../../CHANGELOG.zh-CN.md");
+const EN: &str = "# Changelog\n\nSee release notes.";
+const ZH: &str = "# 更新日志\n\n详见版本说明。";
 
 fn version_notes(markdown: &str, version: &str) -> String {
     let mut found = false;
