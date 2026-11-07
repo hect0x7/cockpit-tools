@@ -1,14 +1,14 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Cockpit Tools",
-  "version": "1.3.83",
+  "version": "1.3.84",
   "identifier": "com.jlcodes.cockpit-tools",
   "build": {
     "beforeDevCommand": "node scripts/prepare-tauri.cjs && npm run dev",
     "devUrl": "http://localhost:5173",
     "beforeBuildCommand": "node scripts/prepare-tauri.cjs && npm run build",
     "frontendDist": "../dist",
-    "beforeBundleCommand": "powershell -NoProfile -Command \"$target = if (Test-Path target/release/cockpit-tools.exe) { 'target/release/cockpit-tools.exe' } else { 'src-tauri/target/release/cockpit-tools.exe' }; if (Test-Path $target) { upx --best --lzma $target }\""
+    "beforeBundleCommand": "node ../scripts/compress-binary.cjs"
   },
   "app": {
     "macOSPrivateApi": true,
