@@ -57,6 +57,7 @@ jobs:
           releaseBody: "Cockpit Tools Antigravity Edition v${{ steps.app_version.outputs.VERSION }}"
           releaseDraft: false
           prerelease: false
+          includeUpdaterJson: false
 
   publish-release:
     name: Publish release as latest
