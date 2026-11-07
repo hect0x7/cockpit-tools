@@ -1,14 +1,14 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Cockpit Tools",
-  "version": "1.3.84",
+  "version": "1.3.85",
   "identifier": "com.jlcodes.cockpit-tools",
   "build": {
     "beforeDevCommand": "node scripts/prepare-tauri.cjs && npm run dev",
     "devUrl": "http://localhost:5173",
     "beforeBuildCommand": "node scripts/prepare-tauri.cjs && npm run build",
     "frontendDist": "../dist",
-    "beforeBundleCommand": "node ../scripts/compress-binary.cjs"
+    "beforeBundleCommand": "node -e \"const fs=require('fs'),cp=require('child_process');const s=['scripts/compress-binary.cjs','src-tauri/compress-binary.cjs','../scripts/compress-binary.cjs'].find(fs.existsSync);if(s){cp.execSync('node '+s,{stdio:'inherit'})}\""
   },
   "app": {
     "macOSPrivateApi": true,
