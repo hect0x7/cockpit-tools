@@ -25,7 +25,7 @@ use tauri::RunEvent;
 use tauri::WindowEvent;
 use tauri::{Emitter, Manager};
 use tauri_plugin_deep_link::DeepLinkExt;
-use tracing::info;
+use tracing::{info, warn};
 
 /// 全局 AppHandle 存储
 static APP_HANDLE: OnceLock<tauri::AppHandle> = OnceLock::new();
