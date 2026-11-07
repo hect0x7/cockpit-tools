@@ -47,6 +47,10 @@ jobs:
             exit 1
           fi
 
+      - name: Install UPX
+        shell: bash
+        run: choco install upx --no-progress
+
       - name: Build the app
         uses: tauri-apps/tauri-action@v0
         env:
