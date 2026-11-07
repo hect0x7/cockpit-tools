@@ -6,24 +6,9 @@ use serde_json::Value;
 static LOCALES: std::sync::LazyLock<HashMap<&'static str, Value>> =
     std::sync::LazyLock::new(|| {
         let locale_files = [
-            ("ar", include_str!("../../../src/locales/ar.json")),
-            ("cs", include_str!("../../../src/locales/cs.json")),
-            ("de", include_str!("../../../src/locales/de.json")),
             ("en-us", include_str!("../../../src/locales/en-US.json")),
             ("en", include_str!("../../../src/locales/en.json")),
-            ("es", include_str!("../../../src/locales/es.json")),
-            ("fr", include_str!("../../../src/locales/fr.json")),
-            ("id", include_str!("../../../src/locales/id.json")),
-            ("it", include_str!("../../../src/locales/it.json")),
-            ("ja", include_str!("../../../src/locales/ja.json")),
-            ("ko", include_str!("../../../src/locales/ko.json")),
-            ("pl", include_str!("../../../src/locales/pl.json")),
-            ("pt-br", include_str!("../../../src/locales/pt-br.json")),
-            ("ru", include_str!("../../../src/locales/ru.json")),
-            ("tr", include_str!("../../../src/locales/tr.json")),
-            ("vi", include_str!("../../../src/locales/vi.json")),
             ("zh-cn", include_str!("../../../src/locales/zh-CN.json")),
-            ("zh-tw", include_str!("../../../src/locales/zh-tw.json")),
         ];
 
         locale_files
