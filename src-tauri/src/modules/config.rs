@@ -729,7 +729,7 @@ fn default_global_proxy_no_proxy() -> String {
     "127.0.0.1,localhost,::1".to_string()
 }
 fn default_diagnostics_error_reporting_enabled() -> bool {
-    true
+    false
 }
 fn default_diagnostics_error_reporting_debug() -> bool {
     false

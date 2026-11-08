@@ -7,52 +7,20 @@ type LocaleModule = { default: Record<string, unknown> };
 
 const languageAliases: Record<string, string> = {
   'zh-CN': 'zh-cn',
-  'zh-TW': 'zh-tw',
+  'zh-cn': 'zh-cn',
+  'zh-TW': 'zh-cn',
+  'zh-tw': 'zh-cn',
+  'zh': 'zh-cn',
   'en-US': 'en',
-  'pt-BR': 'pt-br',
-  'vi-VN': 'vi',
-  'vi-vn': 'vi',
-  'id-ID': 'id',
-  'id-id': 'id',
+  'en-GB': 'en',
 };
 
 export const supportedLanguages = [
   'en',
   'zh-cn',
-  'zh-tw',
-  'ja',
-  'es',
-  'de',
-  'fr',
-  'pt-br',
-  'ru',
-  'ko',
-  'it',
-  'tr',
-  'pl',
-  'cs',
-  'vi',
-  'ar',
-  'id',
 ];
 
-const localeLoaders: Record<string, () => Promise<LocaleModule>> = {
-  'zh-tw': () => import('../locales/zh-tw.json'),
-  ja: () => import('../locales/ja.json'),
-  es: () => import('../locales/es.json'),
-  de: () => import('../locales/de.json'),
-  fr: () => import('../locales/fr.json'),
-  'pt-br': () => import('../locales/pt-br.json'),
-  ru: () => import('../locales/ru.json'),
-  ko: () => import('../locales/ko.json'),
-  it: () => import('../locales/it.json'),
-  tr: () => import('../locales/tr.json'),
-  pl: () => import('../locales/pl.json'),
-  cs: () => import('../locales/cs.json'),
-  vi: () => import('../locales/vi.json'),
-  ar: () => import('../locales/ar.json'),
-  id: () => import('../locales/id.json'),
-};
+const localeLoaders: Record<string, () => Promise<LocaleModule>> = {};
 
 const loadedLanguages = new Set<string>();
 let initPromise: Promise<void> | null = null;

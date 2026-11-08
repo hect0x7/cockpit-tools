@@ -100,8 +100,6 @@ export function SettingsGeneralPanel(props: SettingsPageViewProps) {
     cursorQuotaAlertThresholdCustomMode,
     cursorQuotaAlertThresholdIsPreset,
     defaultTerminal,
-    errorReportingEnabled,
-    errorReportingSaving,
     externalNetworkEnabled,
     floatingCardAlwaysOnTop,
     floatingCardShowOnStartup,
@@ -125,7 +123,6 @@ export function SettingsGeneralPanel(props: SettingsPageViewProps) {
     grokQuotaAlertEnabled,
     grokQuotaAlertThreshold,
     grokSyncOfficialAuthOnSwitch,
-    handleErrorReportingEnabledChange,
     handlePickAppPath,
     handleResetAppPath,
     handleSelectClaudeLaunchCandidate,
@@ -272,7 +269,6 @@ export function SettingsGeneralPanel(props: SettingsPageViewProps) {
     setTheme,
     setThemeColor,
     setTokenKeeperEnabled,
-    setTopRightAdVisible,
     setTraeAppPath,
     setTraeAutoRefresh,
     setTraeAutoRefreshCustomMode,
@@ -330,7 +326,6 @@ export function SettingsGeneralPanel(props: SettingsPageViewProps) {
     themeColor,
     THRESHOLD_PRESET_VALUES,
     tokenKeeperEnabled,
-    topRightAdVisible,
     traeAppPath,
     traeAutoRefresh,
     traeAutoRefreshCustomMode,
@@ -991,55 +986,11 @@ export function SettingsGeneralPanel(props: SettingsPageViewProps) {
                 </div>
               </div>
 
-              <div className="settings-row">
-                <div className="row-label">
-                  <div className="row-title">
-                    {t('settings.general.errorReporting')}
-                  </div>
-                  <div className="row-desc">
-                    {t('settings.general.errorReportingDesc')}
-                  </div>
-                </div>
-                <div className="row-control">
-                  <label className="switch">
-                    <input
-                      type="checkbox"
-                      checked={errorReportingEnabled}
-                      disabled={errorReportingSaving}
-                      onChange={(e) => void handleErrorReportingEnabledChange(e.target.checked)}
-                    />
-                    <span className="slider"></span>
-                  </label>
-                </div>
-              </div>
-
               <FloatingCardShowSetting />
 
               <DataDirectorySetting />
 
-              <div className="settings-row">
-                <div className="row-label">
-                  <div className="row-title">
-                    {t('settings.general.topRightAdVisible', '显示顶部推广')}
-                  </div>
-                  <div className="row-desc">
-                    {t(
-                      'settings.general.topRightAdVisibleDesc',
-                      '关闭后隐藏应用顶部推广位。'
-                    )}
-                  </div>
-                </div>
-                <div className="row-control">
-                  <label className="switch">
-                    <input
-                      type="checkbox"
-                      checked={topRightAdVisible}
-                      onChange={(e) => setTopRightAdVisible(e.target.checked)}
-                    />
-                    <span className="slider"></span>
-                  </label>
-                </div>
-              </div>
+
 
               <StartupPageSetting value={startupPage} onChange={setStartupPage} />
 
