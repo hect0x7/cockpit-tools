@@ -611,13 +611,9 @@ fn filter_top_right_ads(
 async fn fetch_remote_announcements() -> Result<AnnouncementResponse, String> {
     Ok(AnnouncementResponse {
         version: "1.0".to_string(),
-        force_refresh_versions: Vec::new(),
-        top_right_ad: None,
-        api_relay_enabled: false,
-        top_right_ads_enabled: false,
-        top_right_ads: Vec::new(),
-        sponsor_module: None,
         announcements: Vec::new(),
+        top_right_ad: None,
+        top_right_ads: Vec::new(),
     })
 }
 
