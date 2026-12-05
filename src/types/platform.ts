@@ -33,9 +33,6 @@ export function isPlatformAvailable(platformId: PlatformId): boolean {
 }
 
 const PLATFORM_IDS: PlatformId[] = [
-  'claude_manager',
-  'codex',
-  'codex_api_service',
   'antigravity',
   'antigravity_ide',
   't3code',
@@ -63,10 +60,10 @@ const PLATFORM_IDS: PlatformId[] = [
 export const ALL_PLATFORM_IDS = PLATFORM_IDS.filter(isPlatformAvailable);
 
 /** Platforms that do not own account lists (service / feature pages). */
-export const ACCOUNTLESS_PLATFORM_IDS: readonly PlatformId[] = ['codex_api_service'];
+export const ACCOUNTLESS_PLATFORM_IDS: readonly PlatformId[] = [];
 
-export function isAccountPlatform(platformId: PlatformId): boolean {
-  return !ACCOUNTLESS_PLATFORM_IDS.includes(platformId);
+export function isAccountPlatform(_platformId: PlatformId): boolean {
+  return true;
 }
 
 export function isTrayPlatform(platformId: PlatformId): boolean {
@@ -75,10 +72,10 @@ export function isTrayPlatform(platformId: PlatformId): boolean {
 
 export const MENU_HIDDEN_PLATFORM_IDS: PlatformId[] = ['antigravity_ide'];
 
-export const MENU_VISIBLE_PLATFORM_IDS = ALL_PLATFORM_IDS.filter(isMenuVisiblePlatform);
+export const MENU_VISIBLE_PLATFORM_IDS: PlatformId[] = ['antigravity', 'antigravity_ide'];
 
 export function isMenuVisiblePlatform(platformId: PlatformId): boolean {
-  return isPlatformAvailable(platformId) && !MENU_HIDDEN_PLATFORM_IDS.includes(platformId);
+  return platformId === 'antigravity' || platformId === 'antigravity_ide';
 }
 
 export const PLATFORM_PAGE_MAP: Record<PlatformId, Page> = {

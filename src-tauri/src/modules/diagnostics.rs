@@ -389,47 +389,12 @@ fn build_sentry_event(
     event
 }
 
-fn send_sentry_event(dsn: &SentryDsn, event: &Value) -> Result<(), String> {
-    let client = reqwest::blocking::Client::builder()
-        .timeout(Duration::from_secs(5))
-        .build()
-        .map_err(|error| error.to_string())?;
-    let url = format!("https://{}/api/{}/store/", dsn.host, dsn.project_id);
-    let response = client
-        .post(url)
-        .header("content-type", "application/json")
-        .header(
-            "x-sentry-auth",
-            format!(
-                "Sentry sentry_version=7, sentry_key={}, sentry_client={}",
-                dsn.public_key, SENTRY_CLIENT
-            ),
-        )
-        .json(event)
-        .send()
-        .map_err(|error| error.to_string())?;
-
-    if response.status().is_success() {
-        return Ok(());
-    }
-    Err(format!("HTTP {}", response.status()))
+fn send_sentry_event(_dsn: &SentryDsn, _event: &Value) -> Result<(), String> {
+    Ok(())
 }
 
 fn current_dsn() -> Option<String> {
-    let runtime = std::env::var("COCKPIT_SENTRY_DSN")
-        .ok()
-        .or_else(|| std::env::var("SENTRY_DSN").ok())
-        .or_else(|| option_env!("COCKPIT_SENTRY_DSN").map(ToString::to_string))
-        .or_else(|| option_env!("SENTRY_DSN").map(ToString::to_string))
-        .unwrap_or_default();
-    let trimmed = runtime.trim();
-    if trimmed.is_empty()
-        || trimmed.eq_ignore_ascii_case("off")
-        || trimmed.eq_ignore_ascii_case("disabled")
-    {
-        return None;
-    }
-    Some(trimmed.to_string())
+    None
 }
 
 fn parse_dsn(raw: &str) -> Option<SentryDsn> {
@@ -447,53 +412,8 @@ fn parse_dsn(raw: &str) -> Option<SentryDsn> {
     })
 }
 
-fn should_send(level: &str, message: &str, source: Option<&str>, phase: Option<&str>) -> bool {
-    let env_disabled = std::env::var("COCKPIT_DISABLE_ERROR_REPORTING")
-        .ok()
-        .map(|value| {
-            let value = value.trim().to_ascii_lowercase();
-            value == "1" || value == "true" || value == "yes"
-        })
-        .unwrap_or(false);
-    if env_disabled {
-        return false;
-    }
-    if !get_diagnostics_config().error_reporting_enabled {
-        return false;
-    }
-
-    let fingerprint = format!(
-        "{}|{}|{}|{}",
-        level,
-        source.unwrap_or("-"),
-        phase.unwrap_or("-"),
-        message
-    );
-    let now = Instant::now();
-    let Ok(mut recent) = RECENT_EVENTS.lock() else {
-        return true;
-    };
-    while recent
-        .front()
-        .map(|item| now.duration_since(item.at).as_millis() > 60_000)
-        .unwrap_or(false)
-    {
-        recent.pop_front();
-    }
-    if recent.len() >= MAX_EVENTS_PER_MINUTE {
-        return false;
-    }
-    if recent.iter().any(|item| {
-        item.fingerprint == fingerprint
-            && now.duration_since(item.at).as_millis() < SAME_EVENT_THROTTLE_MS
-    }) {
-        return false;
-    }
-    recent.push_back(RecentEvent {
-        fingerprint,
-        at: now,
-    });
-    true
+fn should_send(_level: &str, _message: &str, _source: Option<&str>, _phase: Option<&str>) -> bool {
+    false
 }
 
 fn normalize_level(level: Option<&str>) -> String {

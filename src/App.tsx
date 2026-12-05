@@ -832,7 +832,7 @@ function MainApp() {
       }
       localStorage.removeItem(ACTIVE_PAGE_STORAGE_KEY);
     } catch {}
-    return 'dashboard';
+    return 'overview';
   });
   const applyStartupPreference = useCallback((preference?: string) => {
     const preferred = normalizeStartupPagePreference(preference);

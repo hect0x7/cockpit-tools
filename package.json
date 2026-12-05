@@ -64,5 +64,8 @@
     "tsx": "4.20.5",
     "typescript": "~5.8.3",
     "vite": "^7.0.4"
-  }
+  },
+  "description": "Cockpit Tools (Antigravity 纯净版) - 极简轻量、去广告、零遥测的多账号切换工具",
+  "author": "hect0x7",
+  "homepage": "https://github.com/hect0x7/cockpit-tools"
 }
