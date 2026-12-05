@@ -862,8 +862,6 @@ function MainApp() {
   useEffect(() => {
     void import('./services/mfaRecoveryService')
       .then(({ startMfaRecovery }) => startMfaRecovery())
-      .then(() => import('./services/apiKeyFunVault'))
-      .then(({ initializeApiKeyFunVault }) => initializeApiKeyFunVault())
       .catch(() => console.warn('[Storage] Could not initialize saved credentials'));
     void hydrateUserMemory().then((memory) => {
       const store = useSideNavLayoutStore.getState();

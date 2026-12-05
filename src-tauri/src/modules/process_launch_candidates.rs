@@ -1983,10 +1983,103 @@ pub fn antigravity_launch_proxy_pairs(proxy: &AntigravityLaunchProxy) -> Vec<(&'
     }
 }
 
+fn strip_jsonc_comments(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    let mut chars = raw.chars().peekable();
+    let mut in_string = false;
+    let mut escape = false;
+    while let Some(c) = chars.next() {
+        if in_string {
+            out.push(c);
+            if escape {
+                escape = false;
+            } else if c == '\\' {
+                escape = true;
+            } else if c == '"' {
+                in_string = false;
+            }
+            continue;
+        }
+        if c == '"' {
+            in_string = true;
+            out.push(c);
+            continue;
+        }
+        if c == '/' {
+            if matches!(chars.peek(), Some('/')) {
+                chars.next();
+                while let Some(nc) = chars.next() {
+                    if nc == '\n' {
+                        out.push('\n');
+                        break;
+                    }
+                }
+                continue;
+            }
+            if matches!(chars.peek(), Some('*')) {
+                chars.next();
+                while let Some(nc) = chars.next() {
+                    if nc == '*' && matches!(chars.peek(), Some('/')) {
+                        chars.next();
+                        break;
+                    }
+                }
+                continue;
+            }
+        }
+        out.push(c);
+    }
+    out
+}
+
+fn parse_argv_remote_debugging_port(raw: &str) -> Option<String> {
+    let cleaned = strip_jsonc_comments(raw);
+    let value: serde_json::Value = serde_json::from_str(&cleaned).ok()?;
+    let port_val = value.get("remote-debugging-port")?;
+    let port_str = match port_val {
+        serde_json::Value::String(s) => s.trim().to_string(),
+        serde_json::Value::Number(n) => n.to_string(),
+        _ => return None,
+    };
+    let port_num: u16 = port_str.parse().ok()?;
+    Some(port_num.to_string())
+}
+
+fn resolve_antigravity_argv_debug_port() -> Option<String> {
+    let home = dirs::home_dir()?;
+    for rel in [".antigravity-ide/argv.json", ".antigravity/argv.json"] {
+        let path = home.join(rel);
+        if let Ok(raw) = std::fs::read_to_string(&path) {
+            if let Some(port) = parse_argv_remote_debugging_port(&raw) {
+                return Some(port);
+            }
+        }
+    }
+    None
+}
+
+fn has_remote_debugging_port_arg(args: &[String]) -> bool {
+    args.iter().any(|arg| {
+        let trimmed = arg.trim();
+        trimmed == "--remote-debugging-port"
+            || trimmed.starts_with("--remote-debugging-port=")
+    })
+}
+
+fn append_antigravity_debug_port_if_configured(args: &mut Vec<String>) {
+    if has_remote_debugging_port_arg(args) {
+        return;
+    }
+    if let Some(port) = resolve_antigravity_argv_debug_port() {
+        args.push(format!("--remote-debugging-port={port}"));
+    }
+}
+
 fn antigravity_desktop_launch_args(extra_args: &[String], proxy: &AntigravityLaunchProxy) -> Vec<String> {
     let mut args = extra_args.to_vec();
     let positional_start = args.iter().position(|arg| arg == "--").unwrap_or(args.len());
     let positional_args = args.split_off(positional_start);
+    append_antigravity_debug_port_if_configured(&mut args);
     match proxy {
         AntigravityLaunchProxy::Entry(port) => {
             append_managed_desktop_proxy_args(&mut args, *port, &[]);
@@ -2451,5 +2544,33 @@ mod antigravity_proxy_launch_tests {
             "--",
             "/tmp/project",
         ]);
+    }
+
+    #[test]
+    fn parse_argv_remote_debugging_port_supports_jsonc_and_numeric_or_string_ports() {
+        let jsonc = r#"
+        // comment with // slashes
+        {
+            /* block comment */
+            "crash-reporter-id": "abc-123",
+            "remote-debugging-port": "0"
+        }
+        "#;
+        assert_eq!(parse_argv_remote_debugging_port(jsonc).as_deref(), Some("0"));
+        assert_eq!(
+            parse_argv_remote_debugging_port(r#"{"remote-debugging-port": 9222}"#).as_deref(),
+            Some("9222")
+        );
+        assert_eq!(
+            parse_argv_remote_debugging_port(r#"{"remote-debugging-port": "invalid"}"#),
+            None
+        );
+    }
+
+    #[test]
+    fn has_remote_debugging_port_arg_detects_flag_variants() {
+        assert!(has_remote_debugging_port_arg(&["--remote-debugging-port=0".into()]));
+        assert!(has_remote_debugging_port_arg(&["--remote-debugging-port".into(), "9222".into()]));
+        assert!(!has_remote_debugging_port_arg(&["--reuse-window".into()]));
     }
 }
